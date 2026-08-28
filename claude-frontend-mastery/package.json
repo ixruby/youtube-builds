@@ -1,0 +1,27 @@
+{
+  "name": "claude-frontend-mastery",
+  "version": "1.0.0",
+  "description": "7 Levels of Claude Code Frontend Design - Argus Demo App",
+  "scripts": {
+    "dev": "npx serve src -l 3000 --no-clipboard",
+    "build": "cp -r src dist && cp -r assets dist/assets 2>/dev/null || true",
+    "preview": "npx serve dist -l 3000",
+    "teardown": "python scripts/teardown.py",
+    "clone": "bash scripts/clone-site.sh",
+    "fetch-components": "node scripts/component-fetch.js"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  },
+  "keywords": [
+    "claude-code",
+    "frontend-design",
+    "landing-page",
+    "design-system",
+    "ai-design"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Argus - See What's Next</title>
+  <meta name="description" content="Argus: Social media intelligence for content creators. Find trending topics in your niche before anyone else.">
+
+  <!-- Fonts: Playfair Display (heading) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo">ARGUS</div>
+    <div class="loading-bar">
+      <div class="loading-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">&#9673;</span>
+        ARGUS
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#stats">Results</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#waitlist" class="btn btn-ghost">Sign In</a>
+        <a href="#waitlist" class="btn btn-primary">Get Early Access</a>
+      </div>
+      <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#stats">Results</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#waitlist" class="btn btn-primary" style="margin-top: 1rem;">Get Early Access</a>
+  </div>
+
+  <!-- Hero Section (Asymmetric: text left, visual right) -->
+  <section class="hero" id="hero">
+    <!-- Video background for desktop, image for mobile -->
+    <div class="hero-bg">
+      <div class="hero-bg-gradient"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge animate-in" data-delay="0">
+          <span class="badge-dot"></span>
+          Now in Private Beta
+        </div>
+        <h1 class="hero-title animate-in" data-delay="1">
+          See What's<br><span class="text-accent">Next.</span>
+        </h1>
+        <p class="hero-subtitle animate-in" data-delay="2">
+          Social media intelligence for content creators. Discover trending topics
+          in your niche before they peak. Powered by real-time signal analysis.
+        </p>
+        <div class="hero-cta animate-in" data-delay="3">
+          <a href="#waitlist" class="btn btn-primary btn-lg">
+            Join the Waitlist
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#how-it-works" class="btn btn-ghost btn-lg">See How It Works</a>
+        </div>
+        <div class="hero-proof animate-in" data-delay="4">
+          <div class="proof-avatars">
+            <div class="proof-avatar" style="background: #e67e22;">V</div>
+            <div class="proof-avatar" style="background: #e74c3c;">M</div>
+            <div class="proof-avatar" style="background: #9b59b6;">A</div>
+            <div class="proof-avatar" style="background: #1abc9c;">K</div>
+          </div>
+          <span class="proof-text">2,400+ creators on the waitlist</span>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-in" data-delay="2">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <span class="hero-card-dot green"></span>
+            <span class="hero-card-dot yellow"></span>
+            <span class="hero-card-dot red"></span>
+            <span class="hero-card-title">Trending Now</span>
+          </div>
+          <div class="hero-card-body">
+            <div class="trend-item">
+              <div class="trend-rank">#1</div>
+              <div class="trend-info">
+                <div class="trend-topic">AI-Powered Workflow Tools</div>
+                <div class="trend-meta">
+                  <span class="trend-up">&#9650; 342%</span>
+                  <span>Tech &middot; 2.4M mentions</span>
+                </div>
+              </div>
+            </div>
+            <div class="trend-item">
+              <div class="trend-rank">#2</div>
+              <div class="trend-info">
+                <div class="trend-topic">Micro-SaaS for Creators</div>
+                <div class="trend-meta">
+                  <span class="trend-up">&#9650; 189%</span>
+                  <span>Business &middot; 1.1M mentions</span>
+                </div>
+              </div>
+            </div>
+            <div class="trend-item">
+              <div class="trend-rank">#3</div>
+              <div class="trend-info">
+                <div class="trend-topic">Zero-Code App Builders</div>
+                <div class="trend-meta">
+                  <span class="trend-up">&#9650; 127%</span>
+                  <span>Dev Tools &middot; 890K mentions</span>
+                </div>
+              </div>
+            </div>
+            <div class="trend-item faded">
+              <div class="trend-rank">#4</div>
+              <div class="trend-info">
+                <div class="trend-topic">Voice-First Interfaces</div>
+                <div class="trend-meta">
+                  <span class="trend-up">&#9650; 95%</span>
+                  <span>UX &middot; 620K mentions</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker / Marquee Section Divider -->
+  <section class="ticker-section">
+    <div class="ticker">
+      <div class="ticker-content" id="ticker1">
+        <span>AI Tools</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Content Strategy</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Trend Detection</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Social Listening</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Audience Growth</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Niche Discovery</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Viral Signals</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Real-Time Analytics</span>
+        <span class="ticker-dot">&#9671;</span>
+        <!-- Duplicate for seamless loop -->
+        <span>AI Tools</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Content Strategy</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Trend Detection</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Social Listening</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Audience Growth</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Niche Discovery</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Viral Signals</span>
+        <span class="ticker-dot">&#9671;</span>
+        <span>Real-Time Analytics</span>
+        <span class="ticker-dot">&#9671;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section (Varied Grid Layout) -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label animate-scroll">Features</span>
+        <h2 class="section-title animate-scroll">Intelligence,<br>Not Just Data.</h2>
+        <p class="section-subtitle animate-scroll">
+          Argus doesn't just show you numbers. It tells you what's rising,
+          why it matters, and when to act.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1: Large card -->
+        <div class="feature-card feature-card-lg glass-card animate-scroll">
+          <div class="feature-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h3>Real-Time Trend Detection</h3>
+          <p>Argus scans millions of signals across platforms every minute. Surface rising topics in your niche 24-48 hours before they peak.</p>
+          <div class="feature-visual">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring" style="animation-delay: 0.5s;"></div>
+            <div class="pulse-ring" style="animation-delay: 1s;"></div>
+            <div class="pulse-dot"></div>
+          </div>
+        </div>
+
+        <!-- Feature 2: Standard card -->
+        <div class="feature-card glass-card animate-scroll">
+          <div class="feature-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+            </svg>
+          </div>
+          <h3>Niche Intelligence</h3>
+          <p>AI-powered niche analysis that maps your content space and identifies whitespace opportunities.</p>
+        </div>
+
+        <!-- Feature 3: Standard card -->
+        <div class="feature-card glass-card animate-scroll">
+          <div class="feature-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M18 20V10M12 20V4M6 20v-6"/>
+            </svg>
+          </div>
+          <h3>Signal Scoring</h3>
+          <p>Every trend gets a proprietary Argus Score -- a composite of velocity, volume, and niche relevance.</p>
+        </div>
+
+        <!-- Feature 4: Wide card -->
+        <div class="feature-card feature-card-wide glass-card animate-scroll">
+          <div class="feature-card-split">
+            <div>
+              <div class="feature-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
+                </svg>
+              </div>
+              <h3>Content Briefs</h3>
+              <p>Auto-generated content briefs for every trending topic. Get angle suggestions, keyword clusters, and competitor gaps in one click.</p>
+            </div>
+            <div class="feature-preview">
+              <div class="preview-line" style="width: 80%;"></div>
+              <div class="preview-line" style="width: 100%;"></div>
+              <div class="preview-line" style="width: 65%;"></div>
+              <div class="preview-line short" style="width: 40%;"></div>
+              <div class="preview-line" style="width: 90%;"></div>
+              <div class="preview-line" style="width: 55%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section how-section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label animate-scroll">How It Works</span>
+        <h2 class="section-title animate-scroll">Three Steps to<br><span class="text-accent">Trend Mastery.</span></h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card animate-scroll">
+          <div class="step-number">01</div>
+          <h3>Define Your Niche</h3>
+          <p>Tell Argus what you create. It builds a signal map of your entire content space -- topics, competitors, audiences.</p>
+        </div>
+        <div class="step-card animate-scroll">
+          <div class="step-number">02</div>
+          <h3>Get Daily Intelligence</h3>
+          <p>Every morning, Argus delivers your briefing: rising trends, content angles, and timing recommendations.</p>
+        </div>
+        <div class="step-card animate-scroll">
+          <div class="step-number">03</div>
+          <h3>Create & Capture</h3>
+          <p>Hit trending topics at the perfect moment. Auto-generated briefs give you the edge to publish first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section with Animated Counters -->
+  <section class="section stats-section" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card animate-scroll">
+          <div class="stat-number" data-target="10000000" data-suffix="+">0</div>
+          <div class="stat-label">Signals Processed Daily</div>
+        </div>
+        <div class="stat-card animate-scroll">
+          <div class="stat-number" data-target="48" data-suffix="hrs">0</div>
+          <div class="stat-label">Average Early Detection</div>
+        </div>
+        <div class="stat-card animate-scroll">
+          <div class="stat-number" data-target="94" data-suffix="%">0</div>
+          <div class="stat-label">Trend Prediction Accuracy</div>
+        </div>
+        <div class="stat-card animate-scroll">
+          <div class="stat-number" data-target="2400" data-suffix="+">0</div>
+          <div class="stat-label">Creators on Waitlist</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="section pricing-section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label animate-scroll">Pricing</span>
+        <h2 class="section-title animate-scroll">Simple, Transparent<br>Pricing.</h2>
+        <p class="section-subtitle animate-scroll">
+          Start free. Scale when you're ready.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card glass-card animate-scroll">
+          <div class="pricing-name">Scout</div>
+          <div class="pricing-price">$0<span>/mo</span></div>
+          <div class="pricing-desc">Perfect for getting started</div>
+          <ul class="pricing-features">
+            <li>3 niche tracks</li>
+            <li>Daily trend digest</li>
+            <li>Basic signal scoring</li>
+            <li>7-day trend history</li>
+          </ul>
+          <a href="#waitlist" class="btn btn-ghost btn-full">Get Started Free</a>
+        </div>
+
+        <div class="pricing-card pricing-card-featured glass-card animate-scroll">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-name">Sentinel</div>
+          <div class="pricing-price">$29<span>/mo</span></div>
+          <div class="pricing-desc">For serious content creators</div>
+          <ul class="pricing-features">
+            <li>Unlimited niche tracks</li>
+            <li>Real-time alerts</li>
+            <li>AI content briefs</li>
+            <li>90-day trend history</li>
+            <li>Competitor tracking</li>
+            <li>API access</li>
+          </ul>
+          <a href="#waitlist" class="btn btn-primary btn-full">Join Waitlist</a>
+        </div>
+
+        <div class="pricing-card glass-card animate-scroll">
+          <div class="pricing-name">Oracle</div>
+          <div class="pricing-price">$99<span>/mo</span></div>
+          <div class="pricing-desc">For teams and agencies</div>
+          <ul class="pricing-features">
+            <li>Everything in Sentinel</li>
+            <li>Team collaboration</li>
+            <li>Custom signal sources</li>
+            <li>White-label reports</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="#waitlist" class="btn btn-ghost btn-full">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist / CTA Section -->
+  <section class="section cta-section" id="waitlist">
+    <div class="container">
+      <div class="cta-card">
+        <h2 class="cta-title animate-scroll">Ready to See<br>What's Next?</h2>
+        <p class="cta-subtitle animate-scroll">
+          Join 2,400+ creators already on the Argus waitlist.
+          Get early access and shape the product.
+        </p>
+        <form class="cta-form animate-scroll" id="waitlistForm" onsubmit="return handleWaitlist(event)">
+          <div class="cta-input-group">
+            <input type="email" placeholder="Enter your email" required class="cta-input" id="waitlistEmail">
+            <button type="submit" class="btn btn-primary">
+              Join Waitlist
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          <p class="cta-note">No spam. Early access + product updates only.</p>
+        </form>
+        <div class="cta-success" id="waitlistSuccess" style="display: none;">
+          <span class="success-icon">&#10003;</span>
+          You're on the list! We'll be in touch soon.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="logo-icon">&#9673;</span>
+            ARGUS
+          </a>
+          <p>Social media intelligence for content creators.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#">API Docs</a>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Security</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Argus. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="animations.js"></script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+This tool just cleaned 12,000 of my
+emails in 2 minutes, found subscriptions
+that were quietly charging me money
+every month, and it runs tasks on
+autopilot without me touching a thing.
+The CEO of Nvidia just called it the
+Next Chat GPT. It's called Open Claw,
+and it's completely free. I run three
+companies on AI. This tool changed how
+all three operate. Today, I'm going to
+show you 10 use cases you can set up
+yourself without writing a single line
+of code. And the last one, it doesn't
+just work for you, it makes itself
+smarter. Without being asked, I run a
+free WhatsApp community where I share AI
+tips and workflows that actually work.
+Prompts I use myself, tools most people
+haven't heard of yet, shortcuts that
+save hours every week. Every prompt from
+today's video is already there. Links in
+the description.
+Use case number one, inbox zero. Let's
+start with something everyone deals
+with, your inbox. Right now, there are
+probably hundreds, maybe thousands of
+emails sitting in there. Newsletters you
+signed up for 3 years ago. Receipts
+you'll never open reply. All threads
+that stopped being relevant in the first
+message. You keep telling yourself
+you'll clean it up. Let's be honest. You
+know, you're never going to do it. So,
+let's open Telegram and send Jerry this.
+We're telling it to clean the inbox.
+Unsubscribe from all the newsletters I
+haven't opened in 30 days. archive
+everything older than 90 days, flag
+anything that genuinely needs a reply,
+and give me a numbered summary of what
+it did. That's the entire instruction.
+You just tell it what you want done, and
+it figures out the rest. You can see it
+working in real time. 12,600 emails,
+unsubscribing from newsletters I haven't
+opened in months, archiving the old
+stuff, flagging anything that actually
+needs a human response, and honestly,
+watching that number drop, weirdly
+satisfying. So, your inbox is clean. But
+here's the thing. While you were
+ignoring those emails, some of them were
+charging you money every month without
+you knowing. Which brings us to use case
+number two. The subscription watchdog.
+Tell me if this has happened to you. 6
+months ago, you signed up for some tool,
+used it twice, completely forgot. It's
+been quietly charging you 1,200 rupees a
+month every month for 6 months. So, same
+telegram and this time we're telling
+Jerry to scan Gmail for all subscription
+related emails. Look for receipts,
+payment confirmations, renewal notices,
+billing for each one. Give me the
+service name, monthly cost, and renewal
+date. Sort by highest cost first and
+flag anything I haven't used in 60 plus
+days. Look at this. It found every
+subscription, active ones, free tier
+ones, completely inactive ones, all
+sorted by cost. Highest first. The ones
+I haven't touched in 60 days are flagged
+in red. And right at the bottom, total
+monthly burn rate. Some of these I
+genuinely didn't know I was still paying
+for. A design tool I used once for a
+presentation 6 months ago. A note-taking
+app I replaced with something else. This
+one alone pays for the entire setup. But
+cleaning up the past is one thing. What
+about every morning going forward? Which
+brings us to use case number three, your
+morning briefing. I used to spend the
+first 45 minutes of every day just
+getting oriented email, calendar, news,
+figuring out what to focus on. All of
+that before doing anything real. So,
+what we're telling Jerry is set up a
+daily morning briefing. Every day at
+7:00 a.m., send me a telegram message
+with today's calendar meetings, top five
+emails that need attention, top three AI
+stories from the last 24 hours, and my
+top three priorities for the day. and
+send me a test briefing right now so we
+can see what it looks like. And look at
+this. 7 a.m. phone buzzes, one telegram
+message, calendar, top emails, AI news,
+priorities, everything I need to start
+the day. 60 seconds to read, done. And
+because Jerry's running on a server
+24/7, this just happens every morning
+without me touching anything. So, you've
+got inbox alerts, subscription tracking,
+morning briefings, all from one Telegram
+chat. Now, let me show you how to
+actually get this running because I
+promised you the setup and it's
+genuinely easier than you think. All
+right, let me walk you through the
+setup. I'm going to show you every step
+so you can follow along. So, Hostinger
+saw my last OpenClaw video and built a
+one-click install for it. I was already
+using their VPS anyway, so we decided to
+work together on this one. I'll put the
+link in the description. When you go
+there, you'll see this OpenClaw landing
+page with everything about the setup,
+why uh it runs on Hostinger, data
+privacy, all of that. Now, when you
+scroll down, you'll see the VPS plans.
+They recommend KVM2 because it has the
+right amount of CPU, RAM, and disk space
+for Open Claw to run properly. If you
+want to scale later, you can always
+upgrade, but KVM2 is the sweet spot for
+getting started. And honestly, this is
+way cheaper than what most people do.
+Some people buy a Mac Mini to run their
+agents, which is like 40 to 60,000
+rupees upfront. Others use cloud VPS
+providers that charge three to five
+times more for the same specs. This is a
+fraction of that cost and it runs 24/7
+without you worrying about it. And here
+is the part that saves you a massive
+headache. Open Claw needs an AI model
+running behind it like GPT or Claude.
+Normally, you'd have to go get API keys
+from OpenAI or Anthropic, set them up,
+deal with billing. Hostinger includes
+Nexus AI credits right here in the
+checkout. So, you don't need to go
+anywhere else. It's all bundled. Default
+is five credits, which is enough to get
+started and test everything. And I got
+them to set up a coupon code for anyone
+watching. Figuring out AI 20% off on 12
+months and above. Just enter it at
+checkout. You'll see the discount apply
+right away. Once you've paid, it'll ask
+you for a Telegram bot token. This
+sounds technical, but it's literally a
+twominute thing. Let me show you. Open
+Telegram. Search for BotFather. That's
+Telegram's official bot for creating
+other bots. Click start. Click newbot.
+It'll ask you for a name. I called mine
+Jerry. Then it asks for a username. So,
+I put Jerry_vs_bot.
+And that's it. It gives you an access
+token. You copy that token. Paste it
+back into the Hostinger setup page. Hit
+deploy. And now you wait. It takes about
+5 to 10 minutes to spin up the server.
+You'll see the status go from deploying
+to running. Once it says running, you're
+good. Click open. Log in with your
+gateway token. It's right there in the
+dashboard and you're inside OpenClaw.
+Connect Telegram by sending a start
+command to your Jerrybot and it'll pair
+automatically. And the last step, this
+is the fun part. Give it a personality.
+I told Jerry to be chill, funny, and
+sharp. You can make yours professional,
+sarcastic, whatever you want. This is
+your agent. Tell it how to talk to you.
+And it genuinely starts acting like
+that. And here's what's really cool.
+You're not limited to just one agent.
+You can run multiple agents on the same
+VPS all at the same time, all 24/7,
+completely autonomous. No human
+intervention. So the inbox agent, the
+subscription scanner, the morning
+briefing, the agent swarm will set up
+later. All of them run on this one
+server. From this point on, everything
+you saw in the first three use cases,
+you can do all of it right now. Got
+Hostinger to put together a deal for
+anyone watching. Links in the
+description. Coupon code figuring out AI
+20% off. All right, that's the setup.
+Now, let me show you what gets really
+interesting because everything I showed
+you before, that was the basics. These
+next ones are where it starts to feel
+like something completely different.
+Now, before we move on, there's one
+thing I need to show you because this is
+where most people get stuck. Jerry can't
+read your emails or check your calendar
+until you actually connect those
+accounts. Let me show you how fast this
+is. For the inbox and subscription use
+cases, Jerry needs access to your Gmail.
+You go to your Google account settings,
+search for app passwords, generate a new
+one, and paste it back into the OpenClaw
+chat. Takes about 30 seconds. And the
+moment Jerry confirms the connection, it
+can read your inbox, organize it, scan
+subscriptions, all of that. For anything
+involving your calendar, like the
+pre-all briefs we'll see in a minute.
+You connect Google Calendar the same
+way. Same app, password flow, same 30
+seconds. Every use case in this video
+needs one of these connections. And
+honestly, it's the most boring part of
+the setup. But once it's done, you never
+think about it again. All right,
+connections are done. Now, let me show
+you what gets really interesting.
+Starting with use case number four, your
+personal mission control. This is the
+part that surprised me the most. It
+doesn't feel like a tool anymore. It
+feels like a video game. So, we're going
+to tell Jerry, "Build me a mission
+control dashboard. Show my top three
+goals with progress bars, active agent
+status, so I can see which agents are
+running, and today's calendar. And give
+me a live URL so I can open it on my
+phone and my MacBook. Look at this. Top
+goals with progress bars. You can see
+exactly where you stand. agent status
+showing which agents are online, which
+are running tasks. Today's calendar, all
+of it, one screen. It even has a live
+clock, dark mode, and works on your
+phone like a HUD in a video game, but
+for your actual life. The thing that
+really got me every use case we've set
+up so far, the inbox reports,
+subscription alerts, morning briefing,
+they all feed into this dashboard. One
+place, everything visible, nothing falls
+through the cracks. student tracking
+assignments works. Freelancer tracking
+clients and invoices works. Someone just
+trying to get their life together.
+Honestly, that's what I'm using it for
+half the time. And I'll tell you what's
+wild. This whole dashboard, one prompt.
+I didn't design it. I didn't draw
+wireframes. I told it what I wanted to
+see. And it built the whole thing,
+deployed it, and gave me a URL. That's
+the pattern with Open Claw. You describe
+the outcome. It handles the how. What
+would you put on your mission control?
+Drop it in the comments. Everyone keeps
+saying AI is coming for your job. I
+think they're looking at the wrong
+thing. AI isn't replacing you. It's
+replacing the 12 apps you use to do your
+job. And that's not a threat, that's a
+promotion. Speaking of which, which
+brings us to use case number five, the
+pre-all intelligence brief. Think about
+the last time you walked into an
+important call and realized mid
+conversation you forgot what you
+discussed last time, or worse, you
+forgot their name. Doesn't matter if
+it's a job interview, a client call, a
+meeting with your landlord about the
+rent. The information is usually right
+there in your email, on the LinkedIn.
+You just never have time to pull it all
+together. So, what we're telling Jerry
+is for every external meeting on my
+calendar 2 hours before it starts, send
+me a prep brief, who they are, last five
+email threads, their recent LinkedIn
+activity, three suggested talking
+points, and any open follow-ups. Exclude
+internal team calls and send me a test
+one right now so I can see what it looks
+like. This works for literally any
+meeting. Job interview, investor call,
+client pitch, whatever. Here's what one
+actually looks like. Look at this. Name,
+company, recent LinkedIn activity, three
+talking points, open follow-ups from
+last conversation, all there
+automatically 2 hours before the
+meeting. I didn't open LinkedIn. I
+didn't search through old emails. I read
+one Telegram message over coffee. We
+break down tools like this every single
+week. The people who come back are the
+ones who actually build these systems.
+There's a lot more where this came from.
+So the day is handled. Inbox, money,
+mornings, dashboard, meetings. But
+here's the thing. Everything I've shown
+you so far, I had to tell Jerry to do
+it. What if it just ran on its own?
+Which brings us to use case number six,
+autopilot mode. So remember that morning
+briefing we just set up? That's not a
+one-time thing. Jerry set up a chron job
+for it, which basically means it runs
+automatically every single day at 7:00
+a.m. without me touching anything. And
+that's not the only one. Look at this.
+I've got seven automated tasks running
+right now. The morning briefing, the
+agent swarm digests at 7 a.m. and 6:00
+p.m. subscription checks, email
+monitoring, all of it on autopilot.
+Every single use case we've set up
+today, you can schedule it, set it once,
+forget about it. Jerry handles it in the
+background, sends you the results on
+Telegram. You don't have to remember.
+You don't have to set reminders. It just
+runs. Chat GPT can't do this. Regular AI
+can't do this because those tools only
+work when you are sitting in front of
+them typing. OpenClaw runs on a server
+24/7 with memory of everything you've
+done together. That's the difference.
+And that brings us to the one that made
+me rethink hiring entirely. Use case
+number seven, build apps by describing
+them. You don't need to know how to code
+for this, not even a little bit. I
+wanted to build a crypto portfolio
+tracker. Values in Indian rupees and US
+dollars, profit and loss per coin, 7-day
+chart, dark mode. Normally, building
+something like that means hiring a
+developer, 2 to four weeks, 25 to 80,000
+rupees. So, I just told Jerry, "Build me
+a crypto portfolio tracker. Show values
+in INR and USD, profit and loss per
+coin, 7-day chart, dark mode, give me a
+live URL." That's it. One message. Look
+at that. A working crypto tracker.
+Toggle between USD and INR values
+update. Profit and loss per coin. 7-day
+charts. Dark mode deployed on the
+internet with a live URL. working on my
+phone and MacBook from a single text
+message. This isn't a mockup. It's a
+live working app that anyone with the
+link can open right now. Let me say that
+again because it's easy to gloss over. I
+described what I wanted in a Telegram
+message. The AI built it, deployed it to
+the internet, and gave me a working
+link. If I have any idea, any tool I
+need, I just describe it and it builds
+it. No coding tools, no IDE, just a
+conversation. Pro tip, don't type your
+instructions, just talk. Hit the mic
+icon and tell OpenClaw what you want,
+like you're talking to a friend. If you
+want the full OpenClaw installation from
+scratch, I did a complete walkthrough.
+I'll link it at the end. But I'm not
+done. Three more use cases, 30 seconds
+each, and the last one is going to
+change how you think about AI entirely.
+Use case number eight, voice memo to
+post. You know how you're always
+thinking of things to post, but never
+actually sit down and write them? I
+started just recording a voice note on
+Telegram, like literally just talking
+through an idea for 30 seconds. Sent it
+to Jerry. Two minutes later, a fully
+drafted LinkedIn post comes back. In my
+voice, properly structured with actual
+data points. It went and researched on
+its own. I tested it with the anthropic
+job market report. It pulled the stats,
+wrote the post, formatted it in my
+style. 45 minutes of writing turned into
+one voice note, the multi- aent squad.
+So, instead of one Jerry, I set up four
+specialized agents. A content agent that
+handles video research and outlines. A
+research agent for AI deep dives and
+competitor analysis. An ops agent that
+tracks my emails, deadlines, and
+subscription renewals. And an outreach
+agent that finds collaboration
+opportunities and drafts messages. All
+four run in parallel. And twice a day,
+7:00 a.m. and 6 p.m. they send me a
+combined digest on Telegram. trending
+topics, competitor moves, upcoming
+deadlines, outreach leads, everything I
+need to know twice a day without me
+asking. And number 10, this is the one.
+Open Claw can write its own new
+abilities without being asked. It looked
+at everything we' done together that
+day, identified a pattern I keep
+recording voice notes and asking for
+LinkedIn posts and proposed building a
+permanent skill for exactly that. It
+laid out the full pipeline, transcribed
+audio, researched the topic, draft in my
+writing style, even encoded my style
+rules, all without me suggesting any of
+it. Then it built a skill, tested it,
+installed it on itself, and told me,
+"From now on, every time you think of a
+post idea, just talk into your phone,
+and I handle the rest." Let that land
+for a second. An AI that identifies its
+own gaps, builds solutions for them, and
+installs those solutions on itself.
+That's not an assistant. That's
+something new. And here's what this
+actually means. Every other AI tool gets
+better when the company ships an update.
+This one gets better because it works
+with you. It learns your patterns,
+builds for your needs. No two open claws
+are the same. The longer you use it, the
+more it becomes yours. Quick thing for
+the founders watching. Me and my team
+actually run corporate AI trainings. We
+have been brought in by Adobe, Razer
+Pay, Uber, and a bunch of others to
+train their teams on exactly this kind
+of stuff. So if you are running a
+company and you want the same kind of
+session for your people, the email is in
+the description. Just write to us. So
+that's it. Inbox zero, subscription
+tracking, morning briefings, a command
+center, meeting prep, autopilot
+scheduling, building apps from a text
+message, voice to content, a full agent
+squad, and an AI that literally upgrades
+itself. 10 use cases, one free tool, 500
+rupee a month server. Which one are you
+setting up first? Tell me in the
+comments. I'll help you troubleshoot.
+And if you're not subscribed yet, we do
+this every single week. New tools, new
+workflows. Hit subscribe so YouTube
+actually shows you the next one. If you
+want the full setup walkthrough from
+scratch, that video is right here.

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Argus - Level 4 (The Cloner)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /*
+      LEVEL 4: "The Cloner"
+      This is what you get when you teardown a pro site (like OpenHands)
+      and use its HTML/CSS/JS as a template.
+
+      Improvements over Level 1:
+      - Dark theme (no purple gradient)
+      - Better typography (Inter font loaded)
+      - Grid background effect (cloned from OpenHands)
+      - Better spacing and layout
+      - Still fairly close to a clone -- needs customization (Level 5)
+
+      The value: You LEARNED how the grid effect works by tearing it down.
+      Now you can apply it to future projects.
+    */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      color: #e8e8ed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Cloned technique: CSS grid background */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Cloned technique: Radial glow behind hero */
+    .glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 126, 34, 0.08) 0%, transparent 70%);
+      top: -200px;
+      right: -100px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .logo span { color: #e67e22; }
+
+    .nav-links a {
+      color: #8a8a9a;
+      text-decoration: none;
+      font-size: 0.875rem;
+      margin-left: 2rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: #e8e8ed; }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 48px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span { color: #e67e22; }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #8a8a9a;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 460px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: #e67e22;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 24px rgba(230, 126, 34, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Cloned technique: Terminal/code card */
+    .terminal-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .terminal-header {
+      display: flex;
+      gap: 6px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .terminal-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .terminal-dot.r { background: #e74c3c; }
+    .terminal-dot.y { background: #f1c40f; }
+    .terminal-dot.g { background: #2ecc71; }
+
+    .terminal-body {
+      padding: 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: #8a8a9a;
+    }
+
+    .terminal-body .highlight { color: #e67e22; }
+    .terminal-body .success { color: #2ecc71; }
+
+    /* Cloned technique: Scrolling ticker */
+    .proven-bar {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 14px 0;
+      margin-top: -1px;
+    }
+
+    .proven-content {
+      display: inline-block;
+      animation: scroll 25s linear infinite;
+    }
+
+    .proven-content span {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #4a4a5a;
+      padding: 0 24px;
+    }
+
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .features {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      padding: 32px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(255,255,255,0.12);
+      transform: translateY(-4px);
+    }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: #8a8a9a;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+
+  <nav>
+    <div class="logo"><span>&#9673;</span> ARGUS</div>
+    <div class="nav-links">
+      <a href="#">Features</a>
+      <a href="#">How It Works</a>
+      <a href="#">Pricing</a>
+      <a href="#">Docs</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>See What's <span>Next.</span></h1>
+      <p>Social media intelligence for content creators. Surface trending topics in your niche 48 hours before they peak.</p>
+      <a href="#" class="btn btn-primary">Join the Waitlist &rarr;</a>
+    </div>
+    <div class="terminal-card">
+      <div class="terminal-header">
+        <div class="terminal-dot r"></div>
+        <div class="terminal-dot y"></div>
+        <div class="terminal-dot g"></div>
+      </div>
+      <div class="terminal-body">
+        <span class="highlight">$</span> argus scan --niche "ai-tools"<br>
+        <br>
+        <span class="success">&#10003;</span> Scanning 847 sources...<br>
+        <span class="success">&#10003;</span> Processing 2.4M signals...<br>
+        <br>
+        <span class="highlight">#1</span> AI Workflow Automation <span class="success">+342%</span><br>
+        <span class="highlight">#2</span> Micro-SaaS for Creators <span class="success">+189%</span><br>
+        <span class="highlight">#3</span> Zero-Code App Builders <span class="success">+127%</span><br>
+        <br>
+        <span style="color: #4a4a5a">3 trending topics found in 1.2s</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="proven-bar">
+    <div class="proven-content">
+      <span>Trend Detection</span>
+      <span>&#9671;</span>
+      <span>Niche Intelligence</span>
+      <span>&#9671;</span>
+      <span>Signal Scoring</span>
+      <span>&#9671;</span>
+      <span>Content Briefs</span>
+      <span>&#9671;</span>
+      <span>Competitor Tracking</span>
+      <span>&#9671;</span>
+      <span>Trend Detection</span>
+      <span>&#9671;</span>
+      <span>Niche Intelligence</span>
+      <span>&#9671;</span>
+      <span>Signal Scoring</span>
+      <span>&#9671;</span>
+      <span>Content Briefs</span>
+      <span>&#9671;</span>
+      <span>Competitor Tracking</span>
+      <span>&#9671;</span>
+    </div>
+  </div>
+
+  <section class="features">
+    <div class="feature-card">
+      <h3>Real-Time Scanning</h3>
+      <p>Argus monitors millions of signals across platforms every minute to surface rising topics in your niche.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Niche Intelligence</h3>
+      <p>AI-powered niche analysis maps your content space and identifies whitespace opportunities competitors miss.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Content Briefs</h3>
+      <p>Auto-generated briefs with angle suggestions, keyword clusters, and competitor gaps for every trending topic.</p>
+    </div>
+  </section>
+</body>
+</html>

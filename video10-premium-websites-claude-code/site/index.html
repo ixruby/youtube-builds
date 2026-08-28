@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Demo - Level 3 Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">Acme</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#cta">Get Started</a>
+      </div>
+      <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-video-wrapper">
+      <!-- Replace with your AI-generated video -->
+      <video class="hero-video" autoplay muted loop playsinline poster="assets/hero-fallback.jpg">
+        <source src="assets/hero-bg.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <h1 class="hero-headline animate-in">Build something<br>people remember.</h1>
+      <p class="hero-sub animate-in delay-1">Premium websites that feel cinematic, not generic. Powered by curated design and intelligent motion.</p>
+      <div class="hero-actions animate-in delay-2">
+        <a href="#cta" class="btn btn-primary">Start Building</a>
+        <a href="#features" class="btn btn-secondary">See How It Works</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator animate-in delay-3">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">FEATURES</span>
+        <h2>Everything you need to go premium</h2>
+        <p class="section-sub">Stop building generic AI websites. Use real components, real references, and real motion to create something that stands out.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <h3>Component Assembly</h3>
+          <p>Pick premium components from curated sources. Hero sections, features, testimonials, footers -- all built by real designers.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Design Normalization</h3>
+          <p>Unify spacing, typography, buttons, shadows, and rhythm so the entire site feels like one single brand built by one designer.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Cinematic Motion</h3>
+          <p>AI-generated video backgrounds, scroll-reveal animations, and frame-by-frame sequences that make your site feel alive and premium.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <h3>Real Content</h3>
+          <p>Replace generic placeholder copy with product-specific content that makes the site believable. Believable is what makes it premium.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>Performance Optimized</h3>
+          <p>Frame extraction, preloading, compression, and efficient scroll-binding keep heavy motion assets running at buttery 60fps.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <h3>One-Hour Builds</h3>
+          <p>What used to cost $5,000-$10,000 from a designer and developer -- cinematic motion, 3D-style visuals, smooth scroll effects -- built in under an hour.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll Reveal Section (demonstrates the scroll-tied animation technique) -->
+  <section class="scroll-showcase" id="scroll-showcase">
+    <div class="container">
+      <div class="scroll-showcase-inner">
+        <div class="scroll-text-track">
+          <div class="scroll-step" data-step="0">
+            <span class="section-label">STEP 1</span>
+            <h2>Assemble the structure</h2>
+            <p>Pick premium components from curated libraries. Each section is designed by a real designer, not guessed by AI.</p>
+          </div>
+          <div class="scroll-step" data-step="1">
+            <span class="section-label">STEP 2</span>
+            <h2>Normalize the design</h2>
+            <p>Unify every component into one cohesive brand. Same spacing, same type, same shadows, same rhythm.</p>
+          </div>
+          <div class="scroll-step" data-step="2">
+            <span class="section-label">STEP 3</span>
+            <h2>Fill with real content</h2>
+            <p>Replace placeholders with product-specific copy. This is what makes a site feel believable and premium.</p>
+          </div>
+          <div class="scroll-step" data-step="3">
+            <span class="section-label">STEP 4</span>
+            <h2>Layer in motion</h2>
+            <p>Add that one standout visual moment. A hero video, a scroll reveal, a frame-by-frame animation. That is what people remember.</p>
+          </div>
+        </div>
+        <div class="scroll-visual-track">
+          <div class="scroll-visual-container">
+            <div class="scroll-visual-frame active" data-frame="0">
+              <div class="demo-wireframe">
+                <div class="wire-block wire-hero"></div>
+                <div class="wire-block wire-features"></div>
+                <div class="wire-block wire-cta"></div>
+              </div>
+            </div>
+            <div class="scroll-visual-frame" data-frame="1">
+              <div class="demo-wireframe unified">
+                <div class="wire-block wire-hero"></div>
+                <div class="wire-block wire-features"></div>
+                <div class="wire-block wire-cta"></div>
+              </div>
+            </div>
+            <div class="scroll-visual-frame" data-frame="2">
+              <div class="demo-wireframe unified filled">
+                <div class="wire-block wire-hero"><span>Your Product</span></div>
+                <div class="wire-block wire-features"><span>Real Benefits</span></div>
+                <div class="wire-block wire-cta"><span>Start Now</span></div>
+              </div>
+            </div>
+            <div class="scroll-visual-frame" data-frame="3">
+              <div class="demo-wireframe unified filled animated">
+                <div class="wire-block wire-hero"><span>Your Product</span></div>
+                <div class="wire-block wire-features"><span>Real Benefits</span></div>
+                <div class="wire-block wire-cta"><span>Start Now</span></div>
+                <div class="motion-particles">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">WHAT PEOPLE SAY</span>
+        <h2>From generic to premium</h2>
+        <p class="section-sub">Real results from using the Level 3 workflow instead of basic AI prompting.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">I was paying agencies $8K per landing page. Now I assemble better sites in an afternoon. The normalization step is what changed everything -- it removes the AI feeling completely.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);"></div>
+            <div>
+              <div class="testimonial-name">Sarah Chen</div>
+              <div class="testimonial-role">Founder, Veloce Labs</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">The scroll-reveal technique alone made my portfolio site go from looking like every other dev portfolio to something clients actually comment on. Takes minutes to implement.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);"></div>
+            <div>
+              <div class="testimonial-name">Marcus Rivera</div>
+              <div class="testimonial-role">Freelance Developer</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">One AI-generated hero video behind a clean headline -- that is literally all it took to make our SaaS landing page feel like a $15K build. The whole thing took 45 minutes.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe);"></div>
+            <div>
+              <div class="testimonial-name">Priya Patel</div>
+              <div class="testimonial-role">CEO, Nimbus AI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section" id="cta">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <div class="cta-glow"></div>
+        <h2>Ready to build something premium?</h2>
+        <p>Stop starting from a blank prompt. Use the Level 3 workflow and build websites that don't look generic.</p>
+        <a href="#" class="btn btn-primary btn-large">Get the Workflow</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">Acme</a>
+          <p class="footer-brand-text">Premium websites built with AI. Not the generic kind.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#">Features</a>
+          <a href="#">Workflow</a>
+          <a href="#">Templates</a>
+          <a href="#">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="#">Documentation</a>
+          <a href="#">Components</a>
+          <a href="#">Tutorials</a>
+          <a href="#">Support</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Acme. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

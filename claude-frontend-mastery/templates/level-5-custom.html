@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Argus - Level 5 (The Customizer)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /*
+      LEVEL 5: "The Customizer"
+      This is where original character gets added.
+
+      Improvements over Level 4:
+      - Custom AI-generated hero background (MidJourney concept art)
+      - Playfair Display heading font (premium feel)
+      - Glassmorphism cards (from Google Stitch experimentation)
+      - Loading animation with stagger
+      - Animated counters for social proof
+      - Video background on desktop, image on mobile
+      - Marquee ticker as section divider
+
+      This is where you stop copying and start creating.
+    */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #0a0a0f;
+      color: #e8e8ed;
+      overflow-x: hidden;
+    }
+
+    /* ---- Hero with Background Image ---- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 120px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* This would be your MidJourney/AI art background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 30%, rgba(230, 126, 34, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 80%, rgba(26, 188, 156, 0.06) 0%, transparent 40%);
+      z-index: 0;
+    }
+
+    /*
+      VIDEO BACKGROUND TECHNIQUE (Level 5):
+      On desktop, load a 15-second AI-generated video (Kling 3.0).
+      On mobile, fall back to the still image for performance.
+
+      .hero-video {
+        position: absolute;
+        inset: 0;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        opacity: 0.6;
+      }
+
+      @media (max-width: 768px) {
+        .hero-video { display: none; }
+        .hero-bg { background-image: url('hero-still.webp'); background-size: cover; }
+      }
+    */
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Staggered entrance animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .fade-up:nth-child(1) { animation-delay: 0.2s; }
+    .fade-up:nth-child(2) { animation-delay: 0.4s; }
+    .fade-up:nth-child(3) { animation-delay: 0.6s; }
+    .fade-up:nth-child(4) { animation-delay: 0.8s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(3rem, 5.5vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .accent { color: #e67e22; }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #8a8a9a;
+      line-height: 1.7;
+      max-width: 440px;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-accent {
+      background: #e67e22;
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      box-shadow: 0 0 24px rgba(230, 126, 34, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* ---- Glassmorphism Card (from Stitch experimentation) ---- */
+    .glass-card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 32px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* ---- Ticker (cloned technique, now customized) ---- */
+    .ticker {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 14px 0;
+      background: rgba(15, 16, 25, 0.8);
+    }
+
+    .ticker-track {
+      display: inline-block;
+      animation: tickerMove 25s linear infinite;
+    }
+
+    .ticker-track span {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #4a4a5a;
+      padding: 0 24px;
+    }
+
+    .ticker-track .dot { color: #e67e22; }
+
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ---- Stats with Animated Counters ---- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 48px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: #8a8a9a;
+    }
+
+    /* ---- Features with Glassmorphism ---- */
+    .features {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(230, 126, 34, 0.1);
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      font-size: 1.5rem;
+    }
+
+    .glass-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .glass-card p {
+      font-size: 0.9rem;
+      color: #8a8a9a;
+      line-height: 1.6;
+    }
+
+    /* Shimmer effect on hover (Level 5 polish) */
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+      transform: translateX(-100%);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .glass-card:hover::after {
+      animation: shimmer 0.8s ease forwards;
+    }
+
+    @keyframes shimmer {
+      to { transform: translateX(100%); }
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 100px 24px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <!-- In production: <video class="hero-video" autoplay muted loop playsinline src="hero.mp4"></video> -->
+
+    <div class="hero-content">
+      <div class="fade-up"><span style="font-size: 0.8rem; color: #8a8a9a; text-transform: uppercase; letter-spacing: 0.1em;">Social Media Intelligence</span></div>
+      <h1 class="fade-up">See What's<br><span class="accent">Next.</span></h1>
+      <p class="fade-up">Surface trending topics in your niche 48 hours before they peak. Powered by real-time signal analysis across every platform.</p>
+      <div class="fade-up">
+        <a href="#" class="btn btn-accent">Join the Waitlist &rarr;</a>
+      </div>
+    </div>
+
+    <div class="glass-card fade-up" style="animation-delay: 0.6s;">
+      <div style="display: flex; gap: 6px; margin-bottom: 16px;">
+        <span style="width: 10px; height: 10px; border-radius: 50%; background: #2ecc71;"></span>
+        <span style="width: 10px; height: 10px; border-radius: 50%; background: #f1c40f;"></span>
+        <span style="width: 10px; height: 10px; border-radius: 50%; background: #e74c3c;"></span>
+      </div>
+      <div style="font-size: 0.85rem; line-height: 2; color: #8a8a9a;">
+        <div><span style="color: #e67e22; font-weight: 600;">#1</span> AI Workflow Tools <span style="color: #2ecc71; float: right;">+342%</span></div>
+        <div><span style="color: #e67e22; font-weight: 600;">#2</span> Micro-SaaS <span style="color: #2ecc71; float: right;">+189%</span></div>
+        <div><span style="color: #e67e22; font-weight: 600;">#3</span> Zero-Code Builders <span style="color: #2ecc71; float: right;">+127%</span></div>
+        <div style="opacity: 0.4;"><span style="color: #e67e22; font-weight: 600;">#4</span> Voice Interfaces <span style="color: #2ecc71; float: right;">+95%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>AI Tools</span><span class="dot">&#9671;</span>
+      <span>Content Strategy</span><span class="dot">&#9671;</span>
+      <span>Trend Detection</span><span class="dot">&#9671;</span>
+      <span>Social Listening</span><span class="dot">&#9671;</span>
+      <span>Audience Growth</span><span class="dot">&#9671;</span>
+      <span>AI Tools</span><span class="dot">&#9671;</span>
+      <span>Content Strategy</span><span class="dot">&#9671;</span>
+      <span>Trend Detection</span><span class="dot">&#9671;</span>
+      <span>Social Listening</span><span class="dot">&#9671;</span>
+      <span>Audience Growth</span><span class="dot">&#9671;</span>
+    </div>
+  </div>
+
+  <section class="stats">
+    <div>
+      <div class="stat-number">10M+</div>
+      <div class="stat-label">Signals Daily</div>
+    </div>
+    <div>
+      <div class="stat-number">48hrs</div>
+      <div class="stat-label">Early Detection</div>
+    </div>
+    <div>
+      <div class="stat-number">94%</div>
+      <div class="stat-label">Accuracy</div>
+    </div>
+    <div>
+      <div class="stat-number">2,400+</div>
+      <div class="stat-label">On Waitlist</div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="glass-card">
+      <div class="feature-icon">&#9200;</div>
+      <h3>Real-Time Detection</h3>
+      <p>Millions of signals scanned every minute. Surface rising topics 24-48 hours before they peak.</p>
+    </div>
+    <div class="glass-card">
+      <div class="feature-icon">&#127758;</div>
+      <h3>Niche Intelligence</h3>
+      <p>AI maps your content space and identifies whitespace opportunities your competitors are missing.</p>
+    </div>
+    <div class="glass-card">
+      <div class="feature-icon">&#128196;</div>
+      <h3>Content Briefs</h3>
+      <p>Auto-generated briefs with angle suggestions, keywords, and competitor gaps for every trend.</p>
+    </div>
+  </section>
+
+</body>
+</html>
